@@ -224,6 +224,7 @@ def test_honeypot_captures_payload(tmp_path, monkeypatch):
 
 # -------------------------------------------------------------- swarm adapter
 def test_build_dataset_shapes():
+    pytest.importorskip("swarm_defense.traffic", reason="moteur isp-ai-swarm-defense absent")
     sessions = [
         Session(ip="1.2.3.4", requests=[{"t": 1.0, "status": 200, "bytes": 100, "asset": True}, {"t": 1.5, "status": 404, "bytes": 20}]),
         Session(ip="5.6.7.8", requests=[{"t": 2.0, "status": 200, "bytes": 10}]),
