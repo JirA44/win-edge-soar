@@ -1,0 +1,55 @@
+name: Win-Edge SOAR CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  python-soar:
+    name: Python SOAR (tests + drill)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest tests -q
+
+      - name: Run dry-run escalation drill
+        run: python -c "import sys; sys.path.insert(0, '.'); from python_soar.test_escalation_drill import run_full_drill; run_full_drill()"
+
+  rust-agent:
+    name: Rust edge agent (build + selftest)
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: rust_agent
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust MSVC toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Build release
+        run: cargo build --release
+
+      - name: Selftest
+        run: .\target\release\win_swarm_actuator.exe selftest

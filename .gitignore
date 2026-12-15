@@ -1,0 +1,29 @@
+# Rust / Cargo
+/rust_agent/target/
+**/*.rs.bk
+Cargo.lock
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Donnees sensibles (captures, IP reelles, journaux)
+*.jsonl
+*.pcap
+*.pcapng
+*.npz
+*.log
+t3_quarantine_captures.jsonl
+
+# Windows & IDE
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

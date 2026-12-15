@@ -1,0 +1,4 @@
+psutil>=5.9.0
+numpy>=1.26
+# moteur de detection (repo voisin ou installation locale)
+# pip install git+https://github.com/JirA44/isp-ai-swarm-defense.git

@@ -1,0 +1,42 @@
+name: Build & Publish Windows Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release-windows-bundle:
+    name: Package Windows 11 release bundle
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust MSVC toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Build release
+        working-directory: rust_agent
+        run: cargo build --release
+
+      - name: Assemble bundle
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/bin | Out-Null
+          Copy-Item "rust_agent/target/release/win_swarm_actuator.exe" -Destination "dist/bin/"
+          Copy-Item "python_soar" -Destination "dist/" -Recurse
+          Copy-Item "scripts" -Destination "dist/" -Recurse
+          Copy-Item "requirements.txt", "README.md", "LICENSE" -Destination "dist/"
+          Compress-Archive -Path "dist/*" -DestinationFile "win-edge-soar-windows-x64.zip" -Force
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: win-edge-soar-windows-x64.zip
+          generate_release_notes: true
