@@ -139,7 +139,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
     if module is None:
         print(
             "Module d'audit introuvable : clone win11-sec-audit et renseigne "
-            "SOAR_AUDIT_SCRIPT (ou place-le dans D:\\Code\\win11-sec-audit)."
+            "SOAR_AUDIT_SCRIPT avec le chemin du script audit_win11.py."
         )
         return 2
     DEFAULT_PROJECTS = module.DEFAULT_PROJECTS

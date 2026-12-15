@@ -101,10 +101,10 @@ EGRESS_ALLOW_PROGRAMS = (
     r"d:\code\supa",
 )
 
-ALERT_LOG = "D:\\Temp\\mammouth\\autodefs\\alerts.log"
-DECISION_LOG = "D:\\Temp\\mammouth\\autodefs\\journal\\decisions.jsonl"
-ACTION_LOG = "D:\\Temp\\mammouth\\autodefs\\journal\\actions.jsonl"
-STATE_FILE = "D:\\Temp\\mammouth\\autodefs\\state.json"
+ALERT_LOG = str(STATE_DIR / "alerts.log")
+DECISION_LOG = str(JOURNAL_DIR / "decisions.jsonl")
+ACTION_LOG = str(JOURNAL_DIR / "actions.jsonl")
+STATE_FILE = str(STATE_DIR / "state.json")
 
 
 def ensure_dirs() -> None:
